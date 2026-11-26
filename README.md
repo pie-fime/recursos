@@ -8,9 +8,9 @@ Este repositorio reúne documentos públicos de consulta del Posgrado en Ingenie
 
 Los documentos del seminario se organizan en:
 
-- `seminario/calendario/`: calendarios de participación en seminario de avance.
-- `seminario/plantilla/`: plantilla usada para preparar presentaciones. 
-- `seminario/rubrica/`: rúbricas usadas para evaluar el seminario de avance.
+- [`seminario/calendario/`](seminario/calendario/): calendarios de participación en seminario de avance.
+- [`seminario/plantilla/`](seminario/plantilla/): plantilla usada para preparar presentaciones.
+- [`seminario/rubrica/`](seminario/rubrica/): rúbricas usadas para evaluar el seminario de avance.
 
 ### TESIS
 

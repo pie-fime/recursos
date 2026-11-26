@@ -1,0 +1,502 @@
+%% ════════════════════════════════════════════════════════════════════════════
+%%  PLANTILLA DE PRESENTACIÓN DE TESIS — FIME / UANL
+%%  Maestría en Ciencias de la Ingeniería Eléctrica
+%%
+%%  Instrucciones de uso:
+%%    1. Edita el bloque "DATOS DEL ESTUDIANTE".
+%%    2. Sustituye los marcadores [entre corchetes] con tu contenido real.
+%%    3. Para usar citas, crea el archivo referencias.bib antes de ejecutar BibTeX.
+%%    4. Compila: pdflatex → bibtex → pdflatex → pdflatex (omite BibTeX si no usas citas).
+%%    5. Mantén pie_seminario.sty junto a este archivo.
+%%    6. Los logotipos son opcionales; se muestran marcadores si faltan.
+%%    7. Elimina los bloques \Instruccion{...} antes de presentar.
+%% ════════════════════════════════════════════════════════════════════════════
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{pie_seminario}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  DATOS DEL ESTUDIANTE  ← EDITAR AQUÍ
+%% ════════════════════════════════════════════════════════════════════════════
+\newcommand{\Autor}{[Nombre completo del alumno]}
+\newcommand{\Matricula}{[Matrícula]}
+\newcommand{\Director}{Dr. [Nombre del director de tesis]}
+\newcommand{\Codirector}{Dr. [Nombre del codirector de tesis]}
+\newcommand{\Titulo}{[Título completo de la tesis]}
+\newcommand{\TituloCorto}{[Título abreviado]}
+\newcommand{\Periodo}{[Periodo: ej.\ Enero–Junio 2027]}
+\newcommand{\FechaPres}{[Ciudad, Mes Año]}
+
+%% ════════════════════════════════════════════════════════════════════════════
+\begin{document}
+%% ════════════════════════════════════════════════════════════════════════════
+
+%% ────────────────────────────────────────────────────────────────────────────
+%%  PORTADA
+%% ────────────────────────────────────────────────────────────────────────────
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture,overlay]
+    %% Fondo completo (blanco)
+    \fill[Blanco]
+      (current page.south west) rectangle (current page.north east);
+    %% Banda inferior (verde, a juego con el cintillo superior)
+    \fill[FIMEinst]
+      (current page.south west) ++(-0.5,-0.5)
+      rectangle ++(\paperwidth+1, 0.24\paperheight);
+    %% Logos en esquinas superiores (UANL izquierda, FIME derecha)
+    \node[anchor=north west]
+      at ([xshift=14pt, yshift=-10pt]current page.north west)
+      {\LogoOpcional{1.5cm}{figs/uanl_logo}{Logo UANL}};
+    \node[anchor=north east]
+      at ([xshift=-14pt, yshift=-10pt]current page.north east)
+      {\LogoOpcional{1.5cm}{figs/fime_logo}{Logo FIME}};
+    %% Institución y programa (debajo de los logos)
+    \node[anchor=north, text=TxtPrinc, font=\small,
+          text width=0.80\paperwidth, align=center]
+      at ([yshift=-60pt]current page.north)
+      {Facultad de Ingeniería Mecánica y Eléctrica \\[2pt]
+       {\footnotesize Maestría en Ciencias de la Ingeniería Eléctrica}};
+    %% Título de la tesis (debajo del texto de institución/programa)
+    \node[anchor=north, text=TxtPrinc, font=\large\bfseries,
+          text width=0.84\paperwidth, align=center]
+      at ([yshift=-98pt]current page.north) {\Titulo};
+    %% Bloque de datos en la banda inferior
+    \node[anchor=west, text=Blanco, font=\footnotesize,
+          text width=0.62\paperwidth]
+      at ([xshift=14pt, yshift=0.15\paperheight]current page.south west)
+      {{\color{white}\textbf{Alumno:}\ \Autor\quad(\Matricula)}\\[4pt]
+       {\color{white}\textbf{Director de tesis:}\ \Director}\\[2pt]
+       {\color{white}\textbf{Codirector de tesis:}\ \Codirector}};
+    %% Fecha
+    \node[anchor=south east, text=Blanco, font=\scriptsize]
+      at ([xshift=-14pt, yshift=4pt]current page.south east)
+      {\FechaPres};
+  \end{tikzpicture}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────────────
+%%  TABLA DE CONTENIDO
+%% ────────────────────────────────────────────────────────────────────────────
+\begin{frame}{Contenido de la presentación}
+  \tableofcontents
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  SECCIÓN 1 — INTRODUCCIÓN
+%% ════════════════════════════════════════════════════════════════════════════
+\section{Introducción}
+\SeccionFrame{1}{Introducción}
+
+%% ── 1.1 Problemática ────────────────────────────────────────────────────────
+\begin{frame}{1.1 — Problemática a resolver}
+  \Instruccion{Describe el problema de ingeniería o científico que motiva
+    tu investigación. Responde: ¿cuál es el problema?, ¿por qué es importante
+    resolverlo?, ¿quién se ve afectado?}
+
+\end{frame}
+
+%% ── 1.2 Pregunta de investigación ───────────────────────────────────────────
+\begin{frame}{1.2 — Pregunta de investigación}
+  \Instruccion{Formula la pregunta central que guía toda la investigación.
+    Debe ser específica, medible y responder al problema identificado.}
+  \vspace{8pt}
+  \begin{center}
+    \begin{tcolorbox}[
+      colback=FIMEclaro, colframe=FIMEoscuro, coltitle=white,
+      fonttitle=\bfseries, title=Pregunta de investigación,
+      width=0.90\textwidth,
+      boxrule=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, arc=4pt
+    ]
+      \centering\normalsize
+      \textit{``¿[Formula aquí la pregunta de investigación de forma
+      clara y delimitada?]''}
+    \end{tcolorbox}
+  \end{center}
+\end{frame}
+
+%% ── 1.3 Hipótesis ───────────────────────────────────────────────────────────
+\begin{frame}{1.3 — Hipótesis}
+  \Instruccion{La hipótesis es una afirmación verificable que responde
+    provisionalmente a la pregunta de investigación. Debe poder
+    confirmarse o refutarse con los experimentos planeados.}
+  \vspace{6pt}
+  \begin{center}
+    \begin{tcolorbox}[
+      colback=FIMEclaro, colframe=FIMEmedio, coltitle=white,
+      fonttitle=\bfseries, title=Hipótesis de trabajo,
+      width=0.90\textwidth,
+      boxrule=1pt, left=10pt, right=10pt, top=8pt, bottom=8pt, arc=4pt
+    ]
+      \centering\normalsize
+      \textit{``[Si se aplica/implementa \ldots, entonces \ldots,
+      porque \ldots]''}
+    \end{tcolorbox}
+  \end{center}
+\end{frame}
+
+%% ── 1.4 Objetivos ───────────────────────────────────────────────────────────
+\begin{frame}{1.4 — Objetivos de la investigación}
+  \Instruccion{El objetivo general describe el propósito global del trabajo.
+    Los objetivos específicos son acciones concretas y verificables que,
+    al cumplirse, garantizan el logro del objetivo general.}
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  SECCIÓN 2 — ESTADO DEL ARTE
+%% ════════════════════════════════════════════════════════════════════════════
+\section{Estado del arte}
+\SeccionFrame{2}{Estado del arte}
+
+%% ── 2.1 Tabla comparativa ───────────────────────────────────────────────────
+\begin{frame}{2.1 — Tabla comparativa de trabajos relacionados}
+  \Instruccion{Incluye al menos 5 artículos relevantes. Sustituye cada fila
+    con la referencia real, el método, el conjunto de datos, la métrica
+    principal y el resultado reportado. Elimina este recuadro al presentar.}
+  \vspace{2pt}
+  {\scriptsize
+  \begin{tabularx}{\textwidth}{@{}l X c c r@{}}
+    \toprule
+    \rowhead
+    \textcolor{white}{\textbf{Referencia}} &
+    \textcolor{white}{\textbf{Método / Propuesta}} &
+    \textcolor{white}{\textbf{Dataset}} &
+    \textcolor{white}{\textbf{Métrica}} &
+    \textcolor{white}{\textbf{Resultado}} \\
+    \midrule
+    \rowpair \citeauthor{ejemplo1}, \citeyear{ejemplo1}
+             & [Método A]   & [Datos 1] & [Métrica] & [Valor] \\
+             \citeauthor{ejemplo2}, \citeyear{ejemplo2}
+             & [Método B]   & [Datos 2] & [Métrica] & [Valor] \\
+    \rowpair \citeauthor{ejemplo3}, \citeyear{ejemplo3}
+             & [Método C]   & [Datos 3] & [Métrica] & [Valor] \\
+             \citeauthor{libro_ejemplo}, \citeyear{libro_ejemplo}
+             & [Método D]   & [Datos 4] & [Métrica] & [Valor] \\
+    \rowpair \citeauthor{reporte_ejemplo}, \citeyear{reporte_ejemplo}
+             & [Método E]   & [Datos 5] & [Métrica] & [Valor] \\
+    \midrule
+    \rowcolor{FIMEmedio!25}
+    \textbf{Propuesta}
+             & \textbf{[Tu método]} & \textbf{[Tus datos]}
+             & \textbf{[Métrica]} & \textbf{[Esperado]} \\
+    \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+%% ── 2.2 Análisis crítico ────────────────────────────────────────────────────
+\begin{frame}{2.2 — Análisis crítico de la literatura}
+  \Instruccion{Argumenta la brecha de conocimiento: qué falta en los
+    trabajos existentes y cómo tu propuesta la cubre.}
+
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  SECCIÓN 3 — METODOLOGÍA
+%% ════════════════════════════════════════════════════════════════════════════
+\section{Metodología}
+\SeccionFrame{3}{Metodología}
+
+%% ── 3.1 Descripción de la solución ─────────────────────────────────────────
+\begin{frame}{3.1 — Descripción de la solución propuesta}
+  \Instruccion{Explica en qué consiste tu propuesta para verificar la
+    hipótesis. Describe el diseño general de la solución y por qué
+    es adecuada para el problema identificado.}
+      \CajaVerde[Diagrama de la solución]{%
+        \centering\vspace{0.6cm}
+        {\color{TxtSec}\scriptsize
+          [Sustituye con:\\
+          \texttt{\textbackslash includegraphics[width=0.85\textbackslash textwidth]\{diagrama.pdf\}}\\
+          o dibuja con Ti\textit{k}Z]}
+        \vspace{0.6cm}
+      }
+  \end{frame}
+
+%% ── 3.2 Principales métodos ─────────────────────────────────────────────────
+\begin{frame}{3.2 — Principales métodos utilizados}
+  \Instruccion{Describe los algoritmos, técnicas o herramientas clave
+    de tu propuesta y justifica su selección frente a las alternativas.}
+
+      {\color{FIMEmedio}\textbf{Métodos / algoritmos}}
+      \begin{itemize}\footnotesize\setlength\itemsep{3pt}
+        \item \textbf{M1:} [nombre, breve descripción, referencia]
+        \item \textbf{M2:} [nombre, breve descripción, referencia]
+        \item \textbf{M3:} [nombre, breve descripción, referencia]
+      \end{itemize}
+      \vspace{5pt}
+      {\color{FIMEmedio}\textbf{Herramientas / entorno}}
+      \begin{itemize}\footnotesize\setlength\itemsep{3pt}
+        \item \textbf{Software:} [Python / MATLAB / SIMULINK\ldots]
+        \item \textbf{Hardware:} [GPU / microcontrolador / banco de pruebas]
+        \item \textbf{Datasets:} [nombre, tamaño, fuente]
+      \end{itemize}
+\end{frame}
+
+%% ── 3.3 Cronograma de actividades ──────────────────────────────────────────
+\begin{frame}{3.3 — Cronograma de actividades}
+  \Instruccion{Presenta las actividades calendarizadas para alcanzar los objetivos de la tesis.}
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  SECCIÓN 4 — RESULTADOS
+%% ════════════════════════════════════════════════════════════════════════════
+\section{Resultados}
+\SeccionFrame{4}{Resultados}
+
+%% ── 4.1 Configuración experimental ─────────────────────────────────────────
+\begin{frame}{4.1 — Configuración experimental}
+  \Instruccion{Describe el entorno de pruebas, los parámetros del método
+    y los conjuntos de datos empleados para obtener los resultados.}
+  \begin{columns}[t]
+    \column{0.46\textwidth}
+      \CajaVerde[Parámetros del método]{%
+        \footnotesize
+        \begin{tabular}{@{}ll@{}}
+          Parámetro 1 & [valor y unidad]\\
+          Parámetro 2 & [valor y unidad]\\
+          Parámetro 3 & [valor y unidad]\\
+          Iteraciones & [número]\\
+          Semilla aleatoria & [número]\\
+        \end{tabular}
+      }
+    \column{0.50\textwidth}
+      \CajaGris[Entorno computacional / físico]{%
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item \textbf{CPU / GPU:} [especificaciones]
+          \item \textbf{Lenguaje:} [Python X.X / MATLAB R20XX]
+          \item \textbf{Librerías:} [nombre v.X.X]
+          \item \textbf{Dataset:} [nombre, N muestras, fuente]
+        \end{itemize}
+      }
+  \end{columns}
+\end{frame}
+
+%% ── 4.2 Análisis / simulaciones ─────────────────────────────────────────────
+\begin{frame}{4.2 — Análisis y simulaciones}
+  \Instruccion{Presenta los resultados de las simulaciones o análisis
+    preliminares. Incluye una figura o gráfica del desempeño obtenido.}
+  \begin{columns}[t]
+    \column{0.52\textwidth}
+      \CajaVerde[Figura de resultados]{%
+        \centering\vspace{0.6cm}
+        {\color{TxtSec}\scriptsize
+          }
+        \vspace{0.6cm}
+      }
+    \column{0.44\textwidth}
+
+      \CajaGris{%
+        \footnotesize
+        \textbf{Métrica principal:}\ [valor obtenido]\\
+        \textbf{Comparación con baseline:}\ [diferencia \%]
+      }
+  \end{columns}
+\end{frame}
+
+%% ── 4.3 Tabla de resultados comparativos ────────────────────────────────────
+\begin{frame}{4.3 — Comparación cuantitativa de resultados}
+  \Instruccion{Muestra los valores numéricos de tu propuesta frente a los
+    métodos del estado del arte. Resalta la fila de tu propuesta.}
+  \vspace{2pt}
+  {\scriptsize
+  \begin{tabularx}{\textwidth}{@{}l X c c c@{}}
+    \toprule
+    \rowhead
+    \textcolor{white}{\textbf{Método}} &
+    \textcolor{white}{\textbf{Descripción}} &
+    \textcolor{white}{\textbf{Métrica 1}} &
+    \textcolor{white}{\textbf{Métrica 2}} &
+    \textcolor{white}{\textbf{Tiempo (s)}} \\
+    \midrule
+    \rowpair Baseline & [Descripción corta] & [val] & [val] & [t] \\
+             Método A & [Descripción corta] & [val] & [val] & [t] \\
+    \rowpair Método B & [Descripción corta] & [val] & [val] & [t] \\
+             Método C & [Descripción corta] & [val] & [val] & [t] \\
+    \midrule
+    \rowcolor{FIMEmedio!25}
+    \textbf{Propuesta} &
+    \textbf{[Tu método]} &
+    $\mathbf{[\uparrow\,val]}$ &
+    $\mathbf{[\uparrow\,val]}$ &
+    \textbf{[t]} \\
+    \bottomrule
+  \end{tabularx}}
+  \vspace{3pt}
+  {\scriptsize\color{TxtSec}
+    $\uparrow$ mayor es mejor \quad $\downarrow$ menor es mejor.
+    Los valores en \textbf{negritas} indican el mejor resultado.}
+\end{frame}
+
+%% ── 4.4 Experimentación adicional ──────────────────────────────────────────
+\begin{frame}{4.4 — Experimentación adicional / pruebas de robustez}
+  \Instruccion{Incluye aquí pruebas de sensibilidad de parámetros,
+    validación cruzada, pruebas en condiciones adversas o resultados
+    preliminares de hardware real.}
+  \begin{columns}[t]
+    \column{0.48\textwidth}
+      \CajaVerde[Análisis de sensibilidad]{%
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item Parámetro $\theta_1 \in$ [rango evaluado]
+          \item Variación de la métrica: $\pm$[valor]\,\%
+          \item Parámetro más crítico: [nombre]
+        \end{itemize}
+      }
+    \column{0.48\textwidth}
+      \CajaGris[Pruebas de robustez]{%
+        \footnotesize
+        \begin{itemize}\setlength\itemsep{2pt}
+          \item Ruido añadido: SNR = [valor]\,dB
+          \item Degradación de desempeño: [valor]\,\%
+          \item Umbral de operación: [condición límite]
+        \end{itemize}
+      }
+  \end{columns}
+
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  SECCIÓN 5 — CONCLUSIONES
+%% ════════════════════════════════════════════════════════════════════════════
+\section{Conclusiones}
+\SeccionFrame{5}{Conclusiones}
+
+\begin{frame}{5 — Conclusiones}
+  \Instruccion{Resume los logros obtenidos respecto a cada objetivo
+    específico y emite un veredicto sobre la hipótesis.
+    Señala también las limitaciones y el trabajo futuro.}
+  \begin{columns}[t]
+    \column{0.52\textwidth}
+      {\color{FIMEmedio}\textbf{Logros principales}}
+      \begin{itemize}\footnotesize\setlength\itemsep{3pt}
+        \item[\textbf{OE1}] [$\checkmark$ Cumplido] — [evidencia/métrica]
+        \item[\textbf{OE2}] [$\checkmark$ Cumplido] — [evidencia/métrica]
+        \item[\textbf{OE3}] [$\checkmark$ Cumplido] — [evidencia/métrica]
+        \item[\textbf{OE4}] [$\checkmark$ Cumplido] — [evidencia/métrica]
+      \end{itemize}
+      \vspace{5pt}
+    \column{0.44\textwidth}
+      \CajaGris[Limitaciones]{%
+        \footnotesize
+
+      }
+      \vspace{5pt}
+      \CajaGris[Trabajo futuro]{%
+        \footnotesize
+
+      }
+  \end{columns}
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  SECCIÓN 6 — REFERENCIAS
+%% ════════════════════════════════════════════════════════════════════════════
+\section{Referencias}
+
+\begin{frame}[allowframebreaks]{Referencias}
+  \bibliographystyle{unsrtnat}
+  \bibliography{referencias}
+\end{frame}
+
+%% ────────────────────────────────────────────────────────────────────────────
+%%  DIAPOSITIVA DE AGRADECIMIENTO
+%% ────────────────────────────────────────────────────────────────────────────
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[FIMEoscuro]
+      (current page.south west) rectangle (current page.north east);
+    \fill[FIMEmedio]
+      (current page.south west) ++(-0.5,-0.5)
+      rectangle ++(\paperwidth+1, 0.18\paperheight);
+    \node[anchor=center, text=white, font=\Huge\bfseries]
+      at ([yshift=0.1\paperheight]current page.center) {¡Gracias!};
+    \node[anchor=center, text=FIMEclaro, font=\normalsize]
+      at (current page.center) {\Autor};
+    \node[anchor=center, text=FIMEclaro!70!white, font=\footnotesize]
+      at ([yshift=-0.08\paperheight]current page.center)
+      {\texttt{[correo@uanl.edu.mx]}};
+    \node[anchor=west, text=white, font=\footnotesize]
+      at ([xshift=22pt, yshift=0.09\paperheight]current page.south west)
+      {FIME — UANL \quad|\quad \Periodo};
+    \node[anchor=east]
+      at ([xshift=-14pt, yshift=0.09\paperheight]current page.south east)
+      {\LogoOpcional{1cm}{figs/uanl_logo}{Logo UANL}};
+  \end{tikzpicture}
+\end{frame}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  APÉNDICES  (no se cuentan en el total de diapositivas)
+%% ════════════════════════════════════════════════════════════════════════════
+\appendix
+
+\begin{frame}[plain,noframenumbering]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[FIMEoscuro]
+      (current page.south west) rectangle (current page.north east);
+    \fill[FIMEmedio]
+      (current page.south west) ++(-0.5,-0.5)
+      rectangle ++(\paperwidth+1, 0.18\paperheight);
+    \node[anchor=center, text=white, font=\LARGE\bfseries]
+      at ([yshift=0.06\paperheight]current page.center) {Apéndices};
+    \node[anchor=west, text=FIMEclaro!80!white, font=\footnotesize]
+      at ([xshift=22pt, yshift=0.09\paperheight]current page.south west)
+      {Material adicional};
+  \end{tikzpicture}
+\end{frame}
+
+%% ── Apéndice A — Derivaciones matemáticas ───────────────────────────────────
+\begin{frame}{Apéndice A — Derivaciones matemáticas}
+  \begin{itemize}\setlength\itemsep{5pt}
+    \item \textbf{Demostración de [Lema / Teorema / Propiedad]:}\\[3pt]
+      {\footnotesize [Escribe aquí las ecuaciones o pasos de la demostración.
+      Usa el entorno \texttt{align} para ecuaciones numeradas.]}
+    \item \textbf{[Otra derivación necesaria]:}\\[3pt]
+      {\footnotesize [Contenido adicional.]}
+  \end{itemize}
+\end{frame}
+
+%% ── Apéndice B — Detalles del dataset ──────────────────────────────────────
+\begin{frame}{Apéndice B — Detalles del dataset}
+  \begin{columns}[t]
+    \column{0.48\textwidth}
+      \CajaVerde[Características del dataset]{%
+        \footnotesize
+        \begin{tabular}{@{}ll@{}}
+          Nombre       & [nombre oficial]\\
+          Fuente       & [URL / repositorio]\\
+          Muestras     & [N total]\\
+          Clases / etiq. & [K clases]\\
+          División     & [train / val / test \%]\\
+          Formato      & [CSV / HDF5 / imágenes]\\
+        \end{tabular}
+      }
+    \column{0.48\textwidth}
+      \CajaGris[Preprocesamiento aplicado]{%
+        \footnotesize
+
+      }
+  \end{columns}
+\end{frame}
+
+%% ── Apéndice C — Parámetros e hiperparámetros ──────────────────────────────
+\begin{frame}{Apéndice C — Configuración completa de hiperparámetros}
+  \Instruccion{Tabla completa de todos los hiperparámetros para
+    reproducibilidad del experimento.}
+  {\footnotesize
+  \begin{tabularx}{\textwidth}{@{}l X l l@{}}
+    \toprule
+    \rowhead
+    \textcolor{white}{\textbf{Parámetro}} &
+    \textcolor{white}{\textbf{Descripción}} &
+    \textcolor{white}{\textbf{Rango explorado}} &
+    \textcolor{white}{\textbf{Valor final}} \\
+    \midrule
+    \rowpair $\alpha$   & Tasa de aprendizaje  & $[10^{-4},10^{-1}]$ & $10^{-3}$  \\
+             $\beta_1$  & Momento Adam 1       & $[0.8,0.99]$        & $0.9$      \\
+    \rowpair $\beta_2$  & Momento Adam 2       & $[0.9,0.999]$       & $0.999$    \\
+             $\lambda$  & Regularización L2    & $[0,10^{-2}]$       & $10^{-4}$  \\
+    \rowpair Épocas     & Iteraciones totales  & $[50,500]$          & $200$      \\
+             Lote       & Tamaño del mini-lote & $\{16,32,64,128\}$  & $64$       \\
+    \bottomrule
+  \end{tabularx}}
+\end{frame}
+
+\end{document}

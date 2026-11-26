@@ -1,0 +1,151 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pie_seminario}[2026/11/26 Estilo de presentación FIME-UANL]
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[skins]{tcolorbox}
+\usepackage{natbib}
+\usepackage{appendixnumberbeamer}
+\usepackage{hyperref}
+
+\definecolor{FIMEoscuro}{HTML}{123B2A}
+\definecolor{FIMEinst}{HTML}{174D35}
+\definecolor{FIMEmedio}{HTML}{28724D}
+\definecolor{FIMEclaro}{HTML}{EAF3ED}
+\definecolor{TxtPrinc}{HTML}{1F2933}
+\definecolor{TxtSec}{HTML}{667085}
+\definecolor{Bordes}{HTML}{D0D5DD}
+\definecolor{FondoGris}{HTML}{F2F4F7}
+\definecolor{Blanco}{HTML}{FFFFFF}
+\definecolor{ColorError}{HTML}{B42318}
+\definecolor{ColorAdv}{HTML}{B54708}
+
+\usetheme{default}
+\setbeamercolor{structure}{fg=FIMEinst}
+\setbeamercolor{normal text}{fg=TxtPrinc, bg=Blanco}
+\setbeamercolor{frametitle}{fg=Blanco, bg=FIMEoscuro}
+\setbeamercolor{block title}{fg=Blanco, bg=FIMEmedio}
+\setbeamercolor{block body}{fg=TxtPrinc, bg=FIMEclaro}
+\setbeamercolor{itemize item}{fg=FIMEmedio}
+\setbeamercolor{itemize subitem}{fg=TxtSec}
+\setbeamercolor{section in toc}{fg=FIMEoscuro}
+\setbeamerfont{frametitle}{series=\bfseries, size=\normalsize}
+
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=5pt,dp=0pt]{structure}%
+    \color{FIMEoscuro}\rule{\paperwidth}{5pt}%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=14pt,dp=2pt,
+      leftskip=8pt,rightskip=8pt]{frametitle}%
+    \color{FIMEclaro!70!white}%
+    {\tiny\Autor}\hfill{\tiny\TituloCorto}%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1pt,dp=0pt]{normal text}%
+    \color{Bordes}\rule{\paperwidth}{0.5pt}%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=14pt,dp=4pt,
+      leftskip=8pt,rightskip=8pt]{normal text}%
+    \color{TxtSec}%
+    {\tiny FIME — UANL \quad|\quad
+     Maestría en Ciencias de la Ingeniería Eléctrica}\hfill
+    {\tiny\insertframenumber\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{-2pt}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=18pt,dp=5pt,leftskip=10pt]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{itemize item}{\color{FIMEmedio}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{TxtSec}\small$\triangleright$}
+\setbeamertemplate{navigation symbols}{}
+
+\newcommand{\SeccionFrame}[2]{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[FIMEoscuro]
+        (current page.south west) rectangle (current page.north east);
+      \fill[FIMEmedio]
+        (current page.south west) ++(-0.5,-0.5)
+        rectangle ++(\paperwidth+1, 0.18\paperheight);
+      \node[anchor=west, text=white, font=\small\bfseries]
+        at ([xshift=22pt, yshift=0.09\paperheight]current page.south west)
+        {Sección #1};
+      \node[anchor=center, text=white, font=\LARGE\bfseries,
+            text width=0.84\paperwidth, align=center]
+        at (current page.center) {#2};
+    \end{tikzpicture}
+  \end{frame}%
+}
+
+\newcommand{\Instruccion}[1]{%
+  \vspace{2pt}%
+  \begin{tcolorbox}[
+    colback=FondoGris, colframe=Bordes,
+    boxrule=0.4pt, left=4pt, right=4pt, top=2pt, bottom=2pt, arc=2pt
+  ]
+    {\scriptsize\color{TxtSec}\textit{#1}}
+  \end{tcolorbox}%
+  \vspace{2pt}%
+}
+
+\newcommand{\CajaVerde}[2][]{%
+  \begin{tcolorbox}[
+    colback=FIMEclaro, colframe=FIMEmedio, coltitle=white,
+    fonttitle=\small\bfseries, title={#1},
+    boxrule=0.6pt, left=5pt, right=5pt, top=3pt, bottom=3pt, arc=3pt
+  ]
+    #2
+  \end{tcolorbox}%
+}
+
+\newcommand{\CajaGris}[2][]{%
+  \begin{tcolorbox}[
+    colback=FondoGris, colframe=Bordes, coltitle=TxtPrinc,
+    fonttitle=\small\bfseries, title={#1},
+    boxrule=0.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, arc=3pt
+  ]
+    #2
+  \end{tcolorbox}%
+}
+
+\newcommand{\LogoOpcional}[3]{%
+  \IfFileExists{#2.pdf}{%
+    \includegraphics[height=#1]{#2.pdf}%
+  }{%
+    \IfFileExists{#2.png}{%
+      \includegraphics[height=#1]{#2.png}%
+    }{%
+      \IfFileExists{#2.jpg}{%
+        \includegraphics[height=#1]{#2.jpg}%
+      }{%
+        \IfFileExists{#2.jpeg}{%
+          \includegraphics[height=#1]{#2.jpeg}%
+        }{%
+          \fbox{\parbox[c][#1][c]{1.5cm}{\centering\scriptsize #3}}%
+        }%
+      }%
+    }%
+  }%
+}
+
+\newcommand{\rowpair}{\rowcolor{FIMEclaro}}
+\newcommand{\rowhead}{\rowcolor{FIMEinst}}
